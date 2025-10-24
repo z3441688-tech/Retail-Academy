@@ -1,0 +1,194 @@
+DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة بي تك التعليمية</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:"Cairo",sans-serif;}
+body {background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color:white; min-height:100vh; display:flex; justify-content:center; align-items:center; text-align:center;}
+
+/* صفحة واحدة مخفية */
+.page {display:none; width:100%; max-width:900px; padding:30px;}
+
+/* الشعار */
+.logo{width:100px;height:100px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1a2e;font-weight:bold;font-size:1.5rem;margin:0 auto 20px;box-shadow:0 0 25px rgba(255,255,255,0.4);}
+
+/* العناوين */
+h1,h2 {color:#00d4ff;margin-bottom:20px;text-shadow:0 0 10px rgba(0,212,255,0.5);}
+p {color:#ccc;margin-bottom:40px;font-size:1.1rem;}
+
+/* أزرار */
+button, .start-btn {background:#00d4ff;color:#111;border:none;padding:15px 40px;border-radius:30px;font-weight:bold;cursor:pointer;transition:all 0.3s;font-size:1.2rem;display:block;margin:0 auto;box-shadow:0 5px 15px rgba(0,212,255,0.4);}
+button:hover, .start-btn:hover {background:#fff;box-shadow:0 5px 25px rgba(255,255,255,0.6);transform:scale(1.05);}
+
+/* المواد والدروس */
+.subject {background: rgba(255,255,255,0.1); padding:20px; margin:15px 0; border-radius:15px; cursor:pointer; font-weight:bold; font-size:1.2rem; transition:0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+.subject:hover {background: rgba(0,212,255,0.2); transform: translateX(5px);}
+.lesson-list {display:none; margin-top:10px;}
+.lesson {padding:12px; background: rgba(0,0,0,0.3); margin:6px 0; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.2); transition:0.2s;}
+.lesson:hover {background: rgba(0,212,255,0.3); transform: translateX(5px);}
+
+/* المدخل */
+input, select {width:100%; padding:12px; border:none; border-radius:12px; outline:none; margin-bottom:15px; font-size:1rem; background:#f5f5f5; color:#111; transition:0.3s;}
+input:focus, select:focus {box-shadow:0 0 10px rgba(0,212,255,0.5);}
+
+/* فوتر */
+footer {margin-top:40px; font-size:0.9rem; color:#ccc;}
+</style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية -->
+<div id="home" class="page" style="display:block;">
+<div class="logo">B.TECH</div>
+<h1>ابدأ رحلتك في عالم تجارة التجزئة</h1>
+<p>تعلم كل ما يخص التسويق، المبيعات، واللوجستيك في مكان واحد</p>
+<button class="start-btn" onclick="showPage('register')">ابدأ الآن</button>
+<footer>© 2025 جميع الحقوق محفوظة لمدرسة بي تك</footer>
+</div>
+
+<!-- صفحة التسجيل -->
+<div id="register" class="page">
+<h2>تسجيل البيانات</h2>
+<form id="registerForm">
+<label for="name">الاسم:</label>
+<input type="text" id="name" placeholder="اكتب اسمك هنا" required/>
+
+<label for="year">الصف الدراسي:</label>
+<select id="year" required>
+<option value="">اختر الصف</option>
+<option value="1">الصف الأول</option>
+<option value="2">الصف الثاني</option>
+<option value="3">الصف الثالث</option>
+</select>
+
+<div id="specializationContainer" style="display:none;">
+<label for="specialization">التخصص:</label>
+<select id="specialization">
+<option value="">اختر التخصص</option>
+<option value="marketing">تسويق</option>
+<option value="sales">مبيعات</option>
+<option value="logistics">لوجستيك</option>
+</select>
+</div>
+
+<button type="submit">ابدأ التعلم</button><br><br>
+<button type="button" onclick="showPage('home')">العودة للصفحة الرئيسية</button>
+</form>
+<footer>© 2025 مدرسة بي تك | منصة تعليم تجارة التجزئة</footer>
+</div>
+
+<!-- الصف الأول -->
+<div id="year1" class="page">
+<h1>الصف الأول | موادك الدراسية</h1>
+<div class="subject" onclick="toggleLessons('arabicLessons')">اللغة العربية</div>
+<div class="lesson-list" id="arabicLessons">
+<div class="lesson">درس 1: قواعد اللغة</div>
+<div class="lesson">درس 2: التعبير</div>
+<div class="lesson">درس 3: القراءة</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('mathLessons')">الرياضيات</div>
+<div class="lesson-list" id="mathLessons">
+<div class="lesson">درس 1: الجبر</div>
+<div class="lesson">درس 2: الهندسة</div>
+<div class="lesson">درس 3: الإحصاء</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('englishLessons')">اللغة الإنجليزية</div>
+<div class="lesson-list" id="englishLessons">
+<div class="lesson">درس 1: القواعد</div>
+<div class="lesson">درس 2: المحادثة</div>
+<div class="lesson">درس 3: القراءة</div>
+</div>
+<button onclick="showPage('register')">العودة للصفحة السابقة</button>
+</div>
+
+<!-- الصف الثاني -->
+<div id="year2" class="page">
+<h1>الصف الثاني | موادك الدراسية</h1>
+<div class="subject" onclick="toggleLessons('arabicLessons2')">اللغة العربية</div>
+<div class="lesson-list" id="arabicLessons2">
+<div class="lesson">درس 1: الأدب</div>
+<div class="lesson">درس 2: التعبير</div>
+<div class="lesson">درس 3: النحو المتقدم</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('mathLessons2')">الرياضيات</div>
+<div class="lesson-list" id="mathLessons2">
+<div class="lesson">درس 1: التفاضل والتكامل</div>
+<div class="lesson">درس 2: الإحصاء</div>
+<div class="lesson">درس 3: الهندسة التحليلية</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('englishLessons2')">اللغة الإنجليزية</div>
+<div class="lesson-list" id="englishLessons2">
+<div class="lesson">درس 1: القواعد المتقدمة</div>
+<div class="lesson">درس 2: المحادثة</div>
+<div class="lesson">درس 3: القراءة والتحليل</div>
+</div>
+<button onclick="showPage('register')">العودة للصفحة السابقة</button>
+</div>
+
+<!-- الصف الثالث -->
+<div id="year3" class="page">
+<h1>الصف الثالث | اختر تخصصك</h1>
+<div class="subject" onclick="toggleLessons('marketingLessons')">تسويق</div>
+<div class="lesson-list" id="marketingLessons">
+<div class="lesson">درس 1: استراتيجيات التسويق</div>
+<div class="lesson">درس 2: تحليل السوق</div>
+<div class="lesson">درس 3: الإعلان الرقمي</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('salesLessons')">مبيعات</div>
+<div class="lesson-list" id="salesLessons">
+<div class="lesson">درس 1: تقنيات البيع</div>
+<div class="lesson">درس 2: التعامل مع العملاء</div>
+<div class="lesson">درس 3: إدارة المبيعات</div>
+</div>
+
+<div class="subject" onclick="toggleLessons('logisticsLessons')">لوجستيك</div>
+<div class="lesson-list" id="logisticsLessons">
+<div class="lesson">درس 1: إدارة المخازن</div>
+<div class="lesson">درس 2: النقل والتوزيع</div>
+<div class="lesson">درس 3: تحسين العمليات</div>
+</div>
+<button onclick="showPage('register')">العودة للصفحة السابقة</button>
+</div>
+
+<script>
+// تبديل عرض الدروس
+function toggleLessons(id){
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+// تبديل الصفحات
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+// عرض التخصص للصف الثالث فقط
+const yearSelect = document.getElementById('year');
+const specContainer = document.getElementById('specializationContainer');
+const form = document.getElementById('registerForm');
+
+yearSelect.addEventListener('change', ()=>{
+  if(yearSelect.value === '3') specContainer.style.display='block';
+  else specContainer.style.display='none';
+});
+
+// توجيه حسب الصف بعد التسجيل
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const year = yearSelect.value;
+  if(year==='1') showPage('year1');
+  else if(year==='2') showPage('year2');
+  else if(year==='3') showPage('year3');
+});
+</script>
+
+</body>
+</html>
